@@ -11,7 +11,7 @@ Independent portfolio project. Not affiliated with Groww.
 | | Weekly run | This web app |
 |---|---|---|
 | **Where** | A scheduled task in Claude | Render |
-| **Input** | Public Google Play page | A CSV you upload |
+| **Input** | Public Google Play and App Store review pages | A CSV you upload |
 | **Theming** | Claude reads each review | Keyword rules in `app/themes.json` |
 | **Output** | Google Doc and Gmail draft, through MCP connectors | Note on screen, plus optional MCP delivery |
 
@@ -49,5 +49,10 @@ You need MCP servers that Render can reach. Claude's own connectors cannot be us
 ## Known limits
 
 - The keyword rules agreed with hand labels on 126 of 151 real reviews (83%). The rules were written after reading those reviews, so expect less on new ones.
-- The published pulse uses Google's "Most relevant" order, which over-represents complaints: 62% were 1-2 stars against a 4.8 store average.
-- It has no App Store reviews: none on the public page fell in the window.
+- The published pulse uses 151 Google Play reviews in "Most relevant" order and 2 App Store reviews. It over-represents complaints: 61% were 1-2 stars against a 4.8 Play Store average.
+- The App Store's public page shows only about 10 reviews, and 2 fell in the 12-week window. Apple's review feed is not used because it disallows automated reads.
+- Reviews were read from public pages without a login. Neither store offers a full export to people who do not own the app.
+
+## Check the numbers
+
+`data/ratings_2026-12-30.csv` lists the store, date, rating and theme of all 153 reviews, so the counts can be recomputed. Review text and reviewer names are left out on purpose.

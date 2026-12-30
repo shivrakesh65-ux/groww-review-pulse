@@ -4,4 +4,5 @@ __pycache__/
 .pytest_cache/
 *.csv
 !data/sample_reviews.csv
+!data/ratings_*.csv
 .DS_Store

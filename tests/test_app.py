@@ -121,3 +121,14 @@ def test_delivery_through_mcp(monkeypatch):
     assert r.json() == {"doc": "https://docs.example/d/1", "draft": "https://mail.example/1"}
     assert [c[0] for c in calls] == ["doc", "draft"]
     assert calls[1][1] == ["me@example.com"] and "https://docs.example/d/1" in calls[1][2]
+
+
+def test_published_counts_match_ratings_file():
+    import csv
+    root = Path(__file__).parent.parent / "data"
+    rows = list(csv.DictReader((root / "ratings_2026-12-30.csv").open()))
+    p = json.loads((root / "pulses/2026-12-30.json").read_text())
+    assert set(rows[0]) == {"store", "date", "rating", "theme"} and len(rows) == p["reviews"]
+    for t in p["themes"]:
+        assert t["count"] == sum(r["theme"] == t["id"] for r in rows)
+    assert p["low_share"] == round(100 * sum(int(r["rating"]) <= 2 for r in rows) / len(rows))

@@ -1,18 +1,84 @@
-{"date":"2026-12-30","from":"2026-10-07","to":"2026-12-29","reviews":151,"skipped":0,"low_share":62,
-"summary":"Exits and chart loading are failing traders during market hours.",
-"source":"Public Google Play reviews, \"Most relevant\" order. The store average is 4.8, so complaints are over-represented. No App Store reviews fell in the window.",
-"method":"Themes assigned by reading each review",
-"themes":[
-{"id":"usability","name":"Usability and feature requests","count":54,"share":36,"avg_rating":3.6,"detail":"Beginners praise the simple design. Traders want saved chart settings and basket orders."},
-{"id":"stability","name":"App stability and trade execution","count":38,"share":25,"avg_rating":1.7,"detail":"Half report lag, freezes or crashes. Seven cite stop-loss problems."},
-{"id":"support","name":"Support and account servicing","count":22,"share":15,"avg_rating":1.4,"detail":"Long waits, repeated explanations, slow KYC and account changes."},
-{"id":"money","name":"Money movement","count":21,"share":14,"avg_rating":1.6,"detail":"Nine complaints concern US-stock transfers."},
-{"id":"portfolio","name":"Portfolio data and charges","count":16,"share":11,"avg_rating":1.8,"detail":"Wrong holdings and unclear charges."}],
-"quotes":[
-{"text":"Indicators added to the chart are not saved","rating":2,"date":"2026-12-23"},
-{"text":"The app frequently freezes or stops working during live market hours","rating":1,"date":"2026-10-23"},
-{"text":"I need to explain the same issue like a broken record again and again","rating":1,"date":"2026-10-13"}],
-"actions":[
-{"theme":"Charts","text":"Save indicators, drawings and templates between sessions."},
-{"theme":"Stability","text":"Track freezes, failed exits and stop-loss errors during market hours, and fix the most frequent first."},
-{"theme":"Support","text":"Give each ticket one owner and a visible status, starting with delayed US-stock transfers."}]}
+{
+ "date": "2026-12-30",
+ "from": "2026-10-07",
+ "to": "2026-12-29",
+ "reviews": 153,
+ "skipped": 0,
+ "low_share": 61,
+ "summary": "Exits and chart loading are failing traders during market hours.",
+ "source": "151 Google Play reviews (\"Most relevant\" order) and 2 App Store reviews, all public. The Play Store average is 4.8, so complaints are over-represented.",
+ "method": "Themes assigned by reading each review",
+ "themes": [
+  {
+   "id": "usability",
+   "name": "Usability and feature requests",
+   "count": 55,
+   "share": 36,
+   "avg_rating": 3.6,
+   "detail": "Beginners praise the simple design. Traders want saved chart settings and basket orders."
+  },
+  {
+   "id": "stability",
+   "name": "App stability and trade execution",
+   "count": 38,
+   "share": 25,
+   "avg_rating": 1.7,
+   "detail": "Half report lag, freezes or crashes. Seven cite stop-loss problems."
+  },
+  {
+   "id": "support",
+   "name": "Support and account servicing",
+   "count": 23,
+   "share": 15,
+   "avg_rating": 1.4,
+   "detail": "Long waits, repeated explanations, slow KYC and account changes."
+  },
+  {
+   "id": "money",
+   "name": "Money movement",
+   "count": 21,
+   "share": 14,
+   "avg_rating": 1.6,
+   "detail": "Nine complaints concern US-stock transfers."
+  },
+  {
+   "id": "portfolio",
+   "name": "Portfolio data and charges",
+   "count": 16,
+   "share": 10,
+   "avg_rating": 1.8,
+   "detail": "Wrong holdings and unclear charges."
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Indicators added to the chart are not saved",
+   "rating": 2,
+   "date": "2026-12-23"
+  },
+  {
+   "text": "The app frequently freezes or stops working during live market hours",
+   "rating": 1,
+   "date": "2026-10-23"
+  },
+  {
+   "text": "I need to explain the same issue like a broken record again and again",
+   "rating": 1,
+   "date": "2026-10-13"
+  }
+ ],
+ "actions": [
+  {
+   "theme": "Charts",
+   "text": "Save indicators, drawings and templates between sessions."
+  },
+  {
+   "theme": "Stability",
+   "text": "Track freezes, failed exits and stop-loss errors during market hours, and fix the most frequent first."
+  },
+  {
+   "theme": "Support",
+   "text": "Give each ticket one owner and a visible status, starting with delayed US-stock transfers."
+  }
+ ]
+}
