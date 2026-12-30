@@ -15,15 +15,26 @@ ALIASES = {
 FORMATS = ("%Y-%m-%d", "%d %B %Y", "%d %b %Y", "%d/%m/%Y", "%d-%m-%Y", "%b %d, %Y", "%B %d, %Y")
 MAX_ROWS = 20_000
 
+CAP = r"(?!(?:Groww|Team|Google|Play|Store)\b)[A-Z][A-Za-z]+"
+NAME = rf"{CAP}(?:\s+{CAP}){{0,2}}"
 PII = [
     (re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"),
-    (re.compile(r"[\w.-]{2,}@(?:ok\w+|ybl|upi|paytm|axl|ibl)\b", re.I), "[upi]"),
-    (re.compile(r"https?://\S+|www\.\S+"), "[link]"),
-    (re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"), "[id]"),
-    (re.compile(r"(?<![\w.])\+?\d(?:[\s-]?\d){8,}(?!\w)"), "[number]"),
+    (re.compile(r"\S+(?:\s+\S+)?\s+(?:at|\(at\)|\[at\])\s+\w+\s+(?:dot|\(dot\)|\[dot\])\s+\w+", re.I), "[email]"),
+    (re.compile(r"[\w.-]{2,}@[a-z]{2,}\b", re.I), "[upi]"),
+    (re.compile(r"https?://\S+|www\.\S+", re.I), "[link]"),
     (re.compile(r"(?<!\w)@\w{2,}"), "[handle]"),
-    (re.compile(r"\b(?:ticket|token|account|client|order|ref(?:erence)?)\s*(?:id|no\.?|number)?\s*[:#-]?\s*[A-Z]*\d{5,}\w*", re.I), "[id]"),
-    (re.compile(r"\b(my name is|i am|i'm|this is|regards,?|thanks,?)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+"), r"\1 [name]"),
+    (re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b"), "[ip]"),
+    # Any token of 8+ characters mixing letters with 4+ digits: PAN, UTR, device and account IDs.
+    (re.compile(r"\b(?=\w*[A-Za-z])(?=(?:\w*\d){4})\w{8,}\b"), "[id]"),
+    (re.compile(r"\b(?:ticket|token|account|client|order|folio|ref(?:erence)?)\s*(?:id|no\.?|number)?\s*[:#-]?\s*[A-Z]*\d{4,}\w*", re.I), "[id]"),
+    (re.compile(r"(?<![\w.,])\+?\d(?:[\s./-]?\d){5,}(?!\w)"), "[number]"),
+    (re.compile(r"\b(my name(?: is|'s)?|myself)\s+(?!and\b|but\b|is\b)[a-z]+(?:\s+(?!and\b|but\b|from\b|i\b|is\b|the\b)[a-z]+){0,2}", re.I), r"\1 [name]"),
+    (re.compile(rf"\b([Ii] am|[Ii]'m|I AM)\s+{NAME}"), r"\1 [name]"),
+    (re.compile(rf"\b([Tt]his is)\s+{CAP}\s+{CAP}"), r"\1 [name]"),
+    (re.compile(r"\b(mr|mrs|ms|miss|dr|shri|smt)\b\.?\s+[a-z]+", re.I), r"\1 [name]"),
+    (re.compile(rf"\b((?i:executive|agent|manager|representative|named|spoke (?:to|with)))\s+{NAME}"), r"\1 [name]"),
+    (re.compile(rf"((?i:regards|thanks|thank you|sincerely)[\s,.-]*){NAME}\s*\.?\s*$"), r"\1[name]"),
+    (re.compile(rf"([-–—~]\s*){NAME}\s*$"), r"\1[name]"),
 ]
 
 

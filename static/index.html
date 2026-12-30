@@ -16,7 +16,7 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 <h1>Groww Review Pulse</h1><div class="mute">Independent portfolio project. Not affiliated with Groww.</div>
 <section class="card" id="p" aria-live="polite">Loading the latest pulse…</section>
 <section class="card"><h2 style="margin-top:0">Make a pulse from a review export</h2>
-<div class="mute">CSV with date, rating and text columns; title is optional. Other columns are ignored, personal details are removed, and the file is not stored. <a href="/sample.csv">Download a made-up sample</a></div>
+<div class="mute">CSV with date, rating and text columns; title is optional. Other columns are ignored, common personal details are masked, and the file is not saved. Read the quotes before sharing. <a href="/sample.csv">Download a made-up sample</a></div>
 <form id="f"><input type="file" id="file" accept=".csv,text/csv" aria-label="Review CSV" required><label>Window <select id="w"><option value="8">8 weeks</option><option value="10">10 weeks</option><option value="12" selected>12 weeks</option></select></label><button>Create pulse</button></form><p id="msg" role="alert"></p></section>
 </main><script>
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};

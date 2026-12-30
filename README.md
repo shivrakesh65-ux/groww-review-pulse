@@ -41,8 +41,10 @@ You need MCP servers that Render can reach. Claude's own connectors cannot be us
 ## Privacy
 
 - Only date, rating, title and text are read. Username and device columns are ignored.
-- Emails, phone numbers, UPI IDs, links, handles and long ID numbers are masked before theming. Name masking covers common phrasings only, so check quotes before you share a note.
-- Uploads are processed in memory and not stored.
+- Emails, phone numbers, UPI IDs, links, handles, IP addresses, long numbers and mixed letter-number IDs are masked before theming. So are names in common phrasings, such as "my name is" or a sign-off.
+- Quotes fail closed: a sentence with a masked item, a long number or an unexpected capitalised word is never quoted. A name typed in lower case can still get through, so read the quotes before you share a note.
+- Uploads are not saved. The web framework may hold a file over 1 MB in a temporary file while it is being read, then deletes it.
+- Quotes are exact public text, so someone could search the store for one and find the original review.
 
 ## Known limits
 

@@ -32,6 +32,27 @@ def _issue(theme: dict, reviews: list[Review]) -> tuple[dict, int]:
     return theme["issues"][i], n
 
 
+# Quotes fail closed: any unexpected capitalised word could be a name, so the sentence is dropped.
+STARTERS = set("""a after all also am an and app application are as at bad because best but can cannot charts customer
+don't dont even every everything excellent for good great groww had has have he how i i'm i've if in indicators is it it's
+its just love more most my need needs no not of on once one only order orders our please pls poor sample since slow so some
+support that the their then there these they this to too trading unable very was we what when whenever while why
+withdrawal with worst would you your""".split())
+KNOWN = set("""groww sample i i'm i've f&o fno ipo ipos us usd sip sips kyc sl tp ui ux upi mtf nse bse nifty banknifty sensex sebi
+etf etfs p&l pnl xirr otp pin ai app india indian android iphone google play tradingview zerodha""".split())
+
+
+def safe_quote(q: str) -> bool:
+    words = [w.strip("\"'(),:;!?*-.") for w in q.split()]
+    if "[" in q or re.search(r"\d{4,}|@", q) or re.search(r"\b(name|myself|mr|mrs|ms|dr)\b", q, re.I):
+        return False
+    if words[0].lower() not in STARTERS:
+        return False
+    # The word after a "SAMPLE:" label starts a sentence, so a capital is expected there.
+    rest = words[2:] if words[0] == "SAMPLE" else words[1:]
+    return all(not w[:1].isupper() or w.lower() in KNOWN for w in rest)
+
+
 def _quote(theme_id: str, reviews: list[Review]) -> dict | None:
     """Newest short sentence that shows the theme. Always an exact slice of the review text."""
     issue = theme_id != "usability"
@@ -39,7 +60,7 @@ def _quote(theme_id: str, reviews: list[Review]) -> dict | None:
     for r in ranked:
         for m in re.finditer(r"[^.!?\n]+", r.text):
             q = m.group().strip(" ,;:-\"'")
-            if 5 <= len(q.split()) <= 14 and "[" not in q and any(x.search(q) for x in RX[theme_id]):
+            if 5 <= len(q.split()) <= 14 and safe_quote(q) and any(x.search(q) for x in RX[theme_id]):
                 return {"text": q, "rating": r.rating, "date": r.date.isoformat()}
     return None
 
