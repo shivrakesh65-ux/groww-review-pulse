@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Groww Review Pulse</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#17201c;--mute:#5a6660;--line:#dfe4e0;--acc:#0b6b50;--bad:#a8321f}
+@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1a201d;--ink:#e9eeeb;--mute:#a0aca6;--line:#2e3733;--acc:#5fcfa9;--bad:#f0907e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:32px 16px 64px}h1{font-size:1.7rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 10px}
+.mute{color:var(--mute);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:20px}
+.lead{font-size:1.15rem;margin:14px 0 4px}.t{padding:12px 0;border-top:1px solid var(--line)}.t:first-child{border:0}
+.row{display:flex;justify-content:space-between;gap:12px;font-weight:600}.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+blockquote{margin:0 0 12px;padding-left:14px;border-left:3px solid var(--acc)}ol{padding-left:22px;margin:0}li{margin-bottom:8px}
+form,.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+button,select,input{font:inherit;color:inherit}button{background:var(--acc);color:var(--card);border:0;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+button.alt{background:none;color:var(--acc);border:1px solid var(--acc)}select{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px}input{max-width:100%}
+a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}#msg{color:var(--bad);min-height:1.5em;margin:8px 0 0}
+</style></head><body><main>
+<h1>Groww Review Pulse</h1><div class="mute">Independent portfolio project. Not affiliated with Groww.</div>
+<section class="card" id="p" aria-live="polite">Loading the latest pulse…</section>
+<section class="card"><h2 style="margin-top:0">Make a pulse from a review export</h2>
+<div class="mute">CSV with date, rating and text columns; title is optional. Other columns are ignored, personal details are removed, and the file is not stored. <a href="/sample.csv">Download a made-up sample</a></div>
+<form id="f"><input type="file" id="file" accept=".csv,text/csv" aria-label="Review CSV" required><label>Window <select id="w"><option value="8">8 weeks</option><option value="10">10 weeks</option><option value="12" selected>12 weeks</option></select></label><button>Create pulse</button></form><p id="msg" role="alert"></p></section>
+</main><script>
+const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const day=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function show({pulse:p,text}){const b=$('#p');b.replaceChildren(el('div','Pulse for '+day(p.date),'mute'),el('p',p.summary,'lead'),
+ el('div',`${p.reviews} reviews, ${day(p.from)} to ${day(p.to)}. ${p.low_share}% are 1-2 stars.`,'mute'),el('div',`${p.source} ${p.source.endsWith('.')?'':'. '}${p.method}.${p.skipped?` ${p.skipped} duplicate or incomplete rows skipped.`:''}`,'mute'));
+ b.append(el('h2','Themes'));const T=el('div');p.themes.forEach(t=>{const d=el('div',null,'t'),r=el('div',null,'row'),k=el('div',null,'bar'),i=el('i');i.style.width=t.share+'%';k.append(i);r.append(el('span',t.name),el('span',`${t.count} (${t.share}%)`));d.append(r,k,el('div',`${t.detail} Average ${t.avg_rating} stars.`,'mute'));T.append(d)});b.append(T);
+ b.append(el('h2','What users said'));p.quotes.forEach(q=>{const c=el('blockquote',`“${q.text}”`);c.append(el('div',`${q.rating} star${q.rating>1?'s':''}, ${day(q.date)}`,'mute'));b.append(c)});if(!p.quotes.length)b.append(el('p','No short quote matched the top themes.','mute'));
+ b.append(el('h2','What to do next'));const o=el('ol');p.actions.forEach(a=>{const l=el('li');l.append(el('strong',a.theme+': '),a.text);o.append(l)});b.append(o);
+ const a=el('div',null,'acts'),c=el('button','Copy note','alt');c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent='Copied'}catch{c.textContent='Copy failed'}};a.append(c);b.append(a)}
+fetch('/api/pulse/latest').then(r=>r.ok?r.json():Promise.reject()).then(show).catch(()=>$('#p').textContent='The latest pulse could not be loaded.');
+$('#f').onsubmit=async e=>{e.preventDefault();const btn=$('#f button'),d=new FormData();d.append('file',$('#file').files[0]);d.append('weeks',$('#w').value);btn.disabled=true;$('#msg').textContent='';
+ try{const r=await fetch('/api/pulse',{method:'POST',body:d}),j=await r.json();if(!r.ok)throw Error(typeof j.detail=='string'?j.detail:'The file could not be used.');show(j);$('#p').scrollIntoView({behavior:'smooth'})}catch(x){$('#msg').textContent=x.message}btn.disabled=false};
+</script></body></html>

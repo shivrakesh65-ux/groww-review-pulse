@@ -1,0 +1,7 @@
+__pycache__/
+.env
+.venv/
+.pytest_cache/
+*.csv
+!data/sample_reviews.csv
+.DS_Store
