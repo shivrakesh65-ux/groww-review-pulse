@@ -22,7 +22,7 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const day=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function show({pulse:p,text}){const b=$('#p');b.replaceChildren(el('div','Pulse for '+day(p.date),'mute'),el('p',p.summary,'lead'),
- el('div',`${p.reviews} reviews, ${day(p.from)} to ${day(p.to)}. ${p.low_share}% are 1-2 stars.`,'mute'),el('div',`${p.source} ${p.source.endsWith('.')?'':'. '}${p.method}.${p.skipped?` ${p.skipped} duplicate or incomplete rows skipped.`:''}`,'mute'));
+ el('div',`${p.reviews} reviews, ${day(p.from)} to ${day(p.to)}. ${p.low_share}% are 1-2 stars.`,'mute'),el('div',`${p.source}${p.source.endsWith('.')?'':'.'} ${p.method}.${p.skipped?` ${p.skipped} duplicate or incomplete rows skipped.`:''}`,'mute'));
  b.append(el('h2','Themes'));const T=el('div');p.themes.forEach(t=>{const d=el('div',null,'t'),r=el('div',null,'row'),k=el('div',null,'bar'),i=el('i');i.style.width=t.share+'%';k.append(i);r.append(el('span',t.name),el('span',`${t.count} (${t.share}%)`));d.append(r,k,el('div',`${t.detail} Average ${t.avg_rating} stars.`,'mute'));T.append(d)});b.append(T);
  b.append(el('h2','What users said'));p.quotes.forEach(q=>{const c=el('blockquote',`“${q.text}”`);c.append(el('div',`${q.rating} star${q.rating>1?'s':''}, ${day(q.date)}`,'mute'));b.append(c)});if(!p.quotes.length)b.append(el('p','No short quote matched the top themes.','mute'));
  b.append(el('h2','What to do next'));const o=el('ol');p.actions.forEach(a=>{const l=el('li');l.append(el('strong',a.theme+': '),a.text);o.append(l)});b.append(o);

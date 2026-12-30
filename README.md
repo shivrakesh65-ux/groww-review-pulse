@@ -2,6 +2,8 @@
 
 Turns a public app-review export into a one-page weekly note: top 3 themes, 3 real quotes and 3 actions, in 250 words or fewer.
 
+Live: https://groww-review-pulse-x7jb.onrender.com (the free server sleeps when idle, so the first load can take about a minute)
+
 Independent portfolio project. Not affiliated with Groww.
 
 ## Two ways it runs
